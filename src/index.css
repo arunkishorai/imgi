@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom ambient background orb drift (compositor-only transform/opacity) */
+@keyframes ambient-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, 3vh, 0) scale(1.08);
+  }
+}
+
+@keyframes ambient-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-5vw, -4vh, 0) scale(0.95);
+  }
+}
+
+@keyframes ambient-float-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2vw, -3vh, 0) rotate(12deg);
+  }
+}
+
+.animate-ambient-a {
+  animation: ambient-float-a 18s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-ambient-b {
+  animation: ambient-float-b 24s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-ambient-c {
+  animation: ambient-float-c 28s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Custom range slider styling for tactile precision */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.dark input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #d97706;
+  border: 2px solid #ffffff;
+  margin-top: -6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark input[type="range"].studio-slider::-webkit-slider-thumb {
+  background: #f59e0b;
+  border-color: #18181b;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-a,
+  .animate-ambient-b,
+  .animate-ambient-c {
+    animation: none !important;
+  }
+}

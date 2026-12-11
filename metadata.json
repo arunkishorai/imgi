@@ -1,0 +1,8 @@
+{
+  "name": "Lumière Atelier",
+  "description": "Zero-login image generation and real-time client-side photo editing studio with glassmorphic 3D canvas, custom effects, and fluid gestures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
